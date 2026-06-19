@@ -44,7 +44,7 @@ sequenceDiagram
     Note over C,S: ログイン
     C->>S: POST /api/v1/login (username + password)
     S->>S: パスワード検証 -> JWT を生成
-    S-->>C: Set-Cookie: access_token=<JWT>; HttpOnly; SameSite=Lax
+    S-->>C: Set-Cookie: access_token=<JWT>(HttpOnly, SameSite=Lax)
 
     Note over C,S: 以降のリクエスト
     C->>S: リクエスト (ブラウザが自動で Cookie を付与)
@@ -950,7 +950,7 @@ class ItemRead(BaseModel):
 ```python
 # backend/app/routers.py (import に追加)
 from app.model import Role, RoleType, User, Item  # <- RoleType, Item を追加
-from app.schemas import UserCreate, UserRead, UserUpdate, ItemCreate, ItemRead, ItemUpdate  # <- ItemCreate, ItemRead, ItemUpdate を追加
+from app.schemas import UserCreate, UserRead, UserUpdate, UserLogin, ItemCreate, ItemRead, ItemUpdate  # <- ItemCreate, ItemRead, ItemUpdate を追加
 from app.permissions import PermissionType, require_permissions, check_resource_ownership, has_role # <- check_resource_ownership, has_role を追加
 
 # ... 既存の User CRUD ...

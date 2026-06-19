@@ -900,7 +900,7 @@ uv run alembic current
 # da61d148b844
 
 # 実行されるSQLを確認
-uv run alembic upgrade da61d148b844:head --sql
+uv run alembic upgrade 57151b80f05f:head --sql
 # BEGIN;
 # 
 # -- Running upgrade da61d148b844 -> 634e50af5a67

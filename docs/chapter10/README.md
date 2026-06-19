@@ -510,7 +510,7 @@ docker compose ps
 // ファイル名が `page.tsx` だと、Next.js は コンポーネントを 1 つのページとして扱います
 export default function Home() {  // React Component
   return (
-    {/* className: React では HTML の `class` 属性ではなく `className` を使います。(class は JS の予約語のため) */}
+    // className: React では HTML の `class` 属性ではなく `className` を使います。(class は JS の予約語のため)
     <main className="p-8">
       {/* p-8 text-3xl font-bold: Tailwind CSS のユーティリティクラスです。詳しくは次のセクションで解説 */}
       <h1 className="text-3xl font-bold">Hello Next.js</h1>

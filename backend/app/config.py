@@ -13,6 +13,15 @@ class Environment(BaseSettings):
     db_port: str
     db_name: str
 
+    token_secret_key: str = "change-me-in-production"
+    token_algorithm: str = "HS256"
+    token_expire_minutes: int = 480  # 8 時間
+
+    cookie_secure: bool = False  # 本番は True (HTTPS 必須)
+
+    # ログフォーマット
+    log_format: str = "json"  # "json" or "console"
+
     # @property で SQLAlchemy 用の接続 URL を1箇所にまとめる。
     # Alembic からも FastAPI アプリからも同じロジックが使える
     @property
