@@ -63,6 +63,8 @@ services:
        # (anonymous volume 指定。 仕組みは下の補足参照)
        - /opt/frontend/node_modules
        - /opt/frontend/.next
+     env_file:                # <- 追加
+       - frontend/.env        # <- 追加
      networks:
        - devcontainer-nw
 
